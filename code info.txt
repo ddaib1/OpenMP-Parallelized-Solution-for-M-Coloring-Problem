@@ -1,0 +1,35 @@
+This C program solves the M-Coloring problem using backtracking. Here's a breakdown of its key components:
+
+Function Declarations:
+printSolution: Prints the solution, i.e., the assigned colors for each vertex.
+getTime: Retrieves the current time, used for calculating execution time.
+arrayAlloc: Allocates memory for a 2D array representing the graph.
+arrayPrint: Prints the adjacency matrix of the graph.
+generateRandomGraph: Generates a random connected graph with the given number of vertices.
+isSafe: Checks if it's safe to assign a color to a vertex.
+graphColoringUtil: Recursive function to perform backtracking for coloring the graph.
+graphColoring: Main function for solving the M-Coloring problem.
+
+Main Function:
+Parses command-line arguments for the number of vertices, colors, and threads.
+Allocates memory for the graph and generates a random connected graph.
+Calls graphColoring to solve the problem and prints the solution.
+Measures and prints the execution time.
+
+Command-line Arguments:
+<vertices>: Number of vertices in the graph.
+<num_colors>: Number of colors to be used for coloring the graph.
+<num_threads>: Number of threads (not currently used).
+
+---------------------------------------------------------------------------------------------------------
+This code implements the M-Coloring Problem using OpenMP parallelism to speed up the process. Here's a summary of the code:
+
+The program takes three command-line arguments: the number of vertices, the number of colors, and the number of OpenMP threads to use.
+The arrayAlloc function dynamically allocates memory for a 2D array representing the graph's adjacency matrix.
+The arrayPrint function prints the adjacency matrix of the graph.
+The generateRandomGraph function generates a random graph with the specified number of vertices, ensuring that no vertices are unconnected.
+The isSafe function checks if assigning a color to a vertex is safe by verifying that no adjacent vertices have the same color.
+The graphColoringUtil function is a recursive utility function that tries different colors for each vertex and calls itself recursively to assign colors to the remaining vertices.
+The graphColoring function initializes the colors of all vertices as 0 and calls graphColoringUtil to find a valid coloring for the graph.
+The printSolution function prints the colors assigned to each vertex in the solution.
+In the main function, the program initializes the graph, sets the number of OpenMP threads, runs the graph coloring algorithm, and measures the execution time.
